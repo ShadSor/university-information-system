@@ -1,0 +1,16 @@
+# Сборка Maven
+target/
+
+# Сборка скриптами
+out/
+
+# IntelliJ IDEA (личные настройки; общий run-конфиг лежит в .run/)
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Прочее
+*.class
+*.log
+.DS_Store

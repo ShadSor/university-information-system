@@ -1,0 +1,67 @@
+@startuml use-case-diagram
+' ---------------------------------------------------------------
+' Диаграмма прецедентов — единственная система
+' «Университетская информационная система»
+' ---------------------------------------------------------------
+title Диаграмма прецедентов — «Университетская информационная система»
+
+skinparam dpi 150
+skinparam defaultFontName "Segoe UI"
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #EAF2FB
+  BorderColor #4A6FA5
+  ArrowColor #4A6FA5
+}
+skinparam actor {
+  BackgroundColor #FDF2E3
+  BorderColor #B07D3C
+}
+left to right direction
+
+actor "Администратор\n(отдел кадров)" as Admin
+actor "Декан" as Dean
+actor "Преподаватель" as Lecturer
+actor "Научный сотрудник" as Researcher
+
+rectangle "Университетская информационная система" {
+
+  usecase "UC1\nВести справочник\nфакультетов и кафедр" as UC1
+  usecase "UC2\nВести реестр\nучебных курсов" as UC2
+  usecase "UC3\nВести реестр\nпроектов" as UC3
+  usecase "UC4\nПринять сотрудника\nна работу" as UC4
+  usecase "UC5\nНазначить декана" as UC5
+  usecase "UC6\nПрикрепить научного\nсотрудника к кафедре" as UC6
+  usecase "UC7\nВовлечь сотрудника\nв проект" as UC7
+  usecase "UC8\nНазначить преподавателя\nна курс" as UC8
+  usecase "UC9\nВести учебный курс" as UC9
+  usecase "UC10\nПросмотреть учебную\nнагрузку" as UC10
+  usecase "UC11\nСформировать отчёт\nпо кафедре" as UC11
+  usecase "UC12\nПолучить сведения\nо сотруднике" as UC12
+  usecase "UC13\nУправлять жизненным\nциклом проекта" as UC13
+}
+
+Admin -- UC1
+Admin -- UC2
+Admin -- UC3
+Admin -- UC4
+Admin -- UC5
+Admin -- UC6
+Admin -- UC7
+Admin -- UC8
+Admin -- UC12
+Admin -- UC13
+
+Dean -- UC10
+Dean -- UC11
+Dean -- UC12
+
+Lecturer -- UC9
+Lecturer -- UC10
+
+Researcher -- UC12
+
+UC11 .> UC12 : <<include>>
+
+@enduml

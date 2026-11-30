@@ -1,0 +1,59 @@
+@startuml state-project
+' ---------------------------------------------------------------
+' Диаграмма состояний проекта для прецедента UC13
+' «Управлять жизненным циклом проекта».
+' Переходы помечены вызовами методов класса Project.
+' ---------------------------------------------------------------
+title Диаграмма состояний — жизненный цикл проекта (UC13)
+
+skinparam dpi 150
+skinparam defaultFontName "Segoe UI"
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #EAF2FB
+  BorderColor #4A6FA5
+  ArrowColor #4A6FA5
+}
+
+[*] --> CREATED : createProject(name, startDate, endDate)
+
+state CREATED {
+  CREATED : Проект создан, участников нет
+}
+
+state RECRUITING {
+  RECRUITING : Идёт набор участников
+}
+
+state ACTIVE {
+  ACTIVE : Проект выполняется
+}
+
+state SUSPENDED {
+  SUSPENDED : Проект приостановлен
+}
+
+state FINISHED {
+  FINISHED : Проект завершён
+}
+
+CREATED --> RECRUITING : addParticipant(staff, hours)
+RECRUITING --> ACTIVE : start() [participants > 0]
+ACTIVE --> SUSPENDED : suspend()
+SUSPENDED --> ACTIVE : resume()
+ACTIVE --> FINISHED : finish()
+SUSPENDED --> FINISHED : finish()
+FINISHED --> [*] : закрытие проекта
+
+note right of RECRUITING
+  start() запрещён, если
+  в проекте нет участников:
+  IllegalStateException.
+end note
+
+note bottom of FINISHED
+  addParticipant() в состоянии
+  FINISHED запрещён.
+end note
+
+@enduml

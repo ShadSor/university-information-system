@@ -1,0 +1,46 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< ru.vsu.uis:university-information-system >--------------
+[INFO] Building University Information System 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ university-information-system ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ university-information-system ---
+[INFO] skip non existing resourceDirectory C:\Users\user\IdeaProjects\university-information-system\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ university-information-system ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 15 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ university-information-system ---
+[INFO] skip non existing resourceDirectory C:\Users\user\IdeaProjects\university-information-system\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ university-information-system ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ university-information-system ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ru.vsu.uis.service.UniversityServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.196 s -- in ru.vsu.uis.service.UniversityServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ university-information-system ---
+[INFO] Building jar: C:\Users\user\IdeaProjects\university-information-system\target\university-information-system.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  10.708 s
+[INFO] Finished at: 2026-11-30T08:52:54+03:00
+[INFO] ------------------------------------------------------------------------
+

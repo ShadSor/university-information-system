@@ -1,0 +1,70 @@
+@startuml sequence-involve
+' ---------------------------------------------------------------
+' Диаграмма последовательностей для прецедента UC7
+' «Вовлечь сотрудника в проект».
+' Все сообщения — существующие методы классов диаграммы классов.
+' ---------------------------------------------------------------
+title Прецедент UC7 «Вовлечь сотрудника в проект» — диаграмма последовательностей
+
+skinparam dpi 150
+skinparam defaultFontName "Segoe UI"
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ParticipantPadding 12
+skinparam BoxPadding 8
+hide footbox
+
+actor "Администратор" as Admin
+participant ":UniversityService" as Service
+participant ":University" as University
+participant ":ResearchStaff" as Staff
+participant ":Project" as Project
+participant ":ProjectParticipation" as Participation
+
+Admin -> Service : involveInProject(ssn, projectName, hours)
+activate Service
+
+Service -> Service : findResearchStaff(ssn)
+activate Service
+Service -> University : findEmployee(ssn)
+activate University
+University --> Service : employee
+deactivate University
+Service --> Service : staff
+deactivate Service
+
+Service -> University : findProject(projectName)
+activate University
+University --> Service : project
+deactivate University
+
+Service -> Staff : joinProject(project, hours)
+activate Staff
+Staff -> Project : addParticipant(this, hours)
+activate Project
+Project -> Participation : <<create>>(staff, this, hours)
+activate Participation
+Participation --> Project : participation
+deactivate Participation
+Project -> Staff : addParticipation(participation)
+Project --> Staff : participation
+deactivate Project
+Staff --> Service : participation
+deactivate Staff
+
+Service --> Admin : participation
+deactivate Service
+
+note over Project
+  Состояние проекта меняется
+  CREATED → RECRUITING
+  (см. state-project.puml)
+end note
+
+note over Participation
+  Ассоциативный класс:
+  хранит hours.
+end note
+
+@enduml
