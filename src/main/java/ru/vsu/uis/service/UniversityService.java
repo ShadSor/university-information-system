@@ -34,7 +34,7 @@ public class UniversityService {
         return university;
     }
 
-    // ------------------------------------------------------- ведение справочников
+    // Ведение справочников
 
     public Faculty createFaculty(String facultyName) {
         return university.addFaculty(facultyName);
@@ -76,7 +76,7 @@ public class UniversityService {
         return staff;
     }
 
-    // ------------------------------------------------------------------ поиск
+    // Поиск
 
     public Faculty findFaculty(String facultyName) {
         Faculty faculty = university.findFaculty(facultyName);
@@ -135,7 +135,7 @@ public class UniversityService {
         return university.getCourses();
     }
 
-    // -------------------------------------------------------------- прецеденты
+    // Прецеденты
 
     /**
      * Прецедент «Прикрепить научного сотрудника к кафедре».

@@ -46,7 +46,7 @@ public final class Main {
         runInteractive(service);
     }
 
-    // ------------------------------------------------------------------ вывод
+    // Вывод
 
     private static void printHeader(University university) {
         StringBuilder out = new StringBuilder();
@@ -160,7 +160,7 @@ public final class Main {
         }
     }
 
-    // ------------------------------------------------------------ интерактив
+    // Интерактив
 
     private static void runInteractive(UniversityService service) {
         Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
@@ -217,7 +217,7 @@ public final class Main {
         }
     }
 
-    // ------------------------------------------------------------- утилиты
+    // Утилиты
 
     private static List<Employee> allEmployees(UniversityService service) {
         University university = service.getUniversity();

@@ -24,7 +24,7 @@ public final class DemoData {
         University university = new University("Воронежский государственный университет");
         UniversityService service = new UniversityService(university);
 
-        // --- справочник факультетов и кафедр -------------------------------------
+        // Справочник факультетов и кафедр
         Faculty fkn = service.createFaculty("Факультет компьютерных наук");
         service.createFaculty("Факультет прикладной математики и механики");
 
@@ -38,7 +38,7 @@ public final class DemoData {
                 "Кафедра механики",
                 "Воронеж, Университетская пл., 1, к. 410");
 
-        // --- сотрудники ----------------------------------------------------------
+        // Сотрудники
         Dean dean = new Dean("101-001-001", "Соколов Андрей Петрович", "sokolov@vsu.ru");
         service.getUniversity().addEmployee(dean);
         dean.appointTo(fkn);
@@ -61,7 +61,7 @@ public final class DemoData {
         // Прецедент «Прикрепить научного сотрудника к кафедре»: вторая кафедра
         kuznetsov.attachTo(mo);
 
-        // --- проекты и курсы -----------------------------------------------------
+        // Проекты и курсы
         Project compiler = service.createProject("Разработка компилятора учебного языка",
                 LocalDate.of(2025, 2, 1), LocalDate.of(2025, 6, 30));
         Project analytics = service.createProject("Анализ данных в образовании",
