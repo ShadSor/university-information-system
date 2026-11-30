@@ -1,4 +1,4 @@
-﻿# Запуск приложения: demo (по умолчанию) или интерактивное меню
+# Запуск приложения: demo (по умолчанию) или интерактивное меню
 param([switch]$Interactive)
 
 $root = Split-Path -Parent $PSScriptRoot
@@ -12,9 +12,9 @@ $consoleEncoding = [Console]::OutputEncoding
 try {
     [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
     if ($Interactive) {
-        & java "-Dfile.encoding=UTF-8" -jar $jar
+        & java "-Dfile.encoding=UTF-8" -jar $jar --interactive
     } else {
-        & java "-Dfile.encoding=UTF-8" -jar $jar --demo
+        & java "-Dfile.encoding=UTF-8" -jar $jar
     }
 } finally {
     [Console]::OutputEncoding = $consoleEncoding

@@ -21,9 +21,9 @@ import ru.vsu.uis.service.UniversityService;
 /**
  * Консольное приложение «Университетская информационная система».
  *
- * <p>Запуск демонстрационного сценария (для скриншота отчёта):
- * {@code java -jar target/university-information-system.jar --demo}.<br>
- * Без аргументов открывается интерактивное меню.</p>
+ * <p>Без аргументов выполняется демонстрационный сценарий и печатает отчёт
+ * ({@code java -jar target/university-information-system.jar}).<br>
+ * Интерактивное меню с вводом данных открывается флагом {@code --interactive}.</p>
  */
 public final class Main {
 
@@ -39,11 +39,13 @@ public final class Main {
         UniversityService service = DemoData.build();
         printHeader(service.getUniversity());
 
-        if (args.length > 0 && "--demo".equalsIgnoreCase(args[0])) {
+        boolean interactive = args.length > 0
+                && ("--interactive".equalsIgnoreCase(args[0]) || "--menu".equalsIgnoreCase(args[0]));
+        if (interactive) {
+            runInteractive(service);
+        } else {
             printDemo(service);
-            return;
         }
-        runInteractive(service);
     }
 
     // Вывод

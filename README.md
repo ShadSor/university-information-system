@@ -97,8 +97,8 @@ UML-модель и объектно-ориентированная реализ
 
 ```powershell
 mvn clean package
-java -jar target/university-information-system.jar --demo   # демонстрационный сценарий
-java -jar target/university-information-system.jar          # интерактивное меню
+java -jar target/university-information-system.jar               # демонстрационный сценарий
+java -jar target/university-information-system.jar --interactive  # интерактивное меню
 ```
 
 Без Maven:
@@ -108,7 +108,6 @@ java -jar target/university-information-system.jar          # интеракти
 .\scripts\run.cmd              # демо-сценарий
 .\scripts\run.cmd -Interactive # меню
 ```
-
 `*.cmd` — обёртки, запускающие те же сценарии PowerShell.
 
 Тесты:
@@ -122,8 +121,10 @@ mvn test
 1. **File → Open** → выбрать папку проекта (или `pom.xml`) → **Open as Project**;
    Maven-проект импортируется автоматически.
 2. **File → Project Structure → Project SDK** → JDK 21.
-3. Готовая конфигурация запуска — `.run/UIS-demo.run.xml` («UIS — демо-сценарий»).
-   Либо открыть `src/main/java/ru/vsu/uis/app/Main.java` и нажать **Run**.
+3. Готовая конфигурация запуска — `.run/UIS-demo.run.xml` («UIS — демо-сценарий»);
+   для режима с вводом данных — `.run/UIS-menu.run.xml` («UIS — интерактивное меню»).
+   Либо открыть `src/main/java/ru/vsu/uis/app/Main.java` и нажать **Run** — запустится
+   демонстрационный сценарий.
 4. Тесты — зелёные стрелки в `UniversityServiceTest` или панель **Maven → Lifecycle → test**.
 
 ## Структура проекта
@@ -144,7 +145,7 @@ university-information-system/
 ├── src/test/java/ru/vsu/uis/service/UniversityServiceTest.java
 ├── scripts/                     # build.ps1, run.ps1, render-diagrams.ps1
 ├── tools/console_screenshot.py  # рендер скриншотов из логов
-└── .run/UIS-demo.run.xml        # конфигурация IntelliJ IDEA
+└── .run/                        # конфигурации запуска IntelliJ IDEA (демо и меню)
 ```
 
 ## Инструменты моделирования

@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="UIS — интерактивное меню" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="ru.vsu.uis.app.Main" />
+    <module name="university-information-system" />
+    <option name="PROGRAM_PARAMETERS" value="--interactive" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
