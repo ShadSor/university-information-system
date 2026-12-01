@@ -12,6 +12,7 @@ UML-модель и объектно-ориентированная реализ
 ## Содержание
 
 - [Модель](#модель)
+- [Сравнение моделей](#сравнение-моделей)
 - [Текстовый анализ](#текстовый-анализ)
 - [Прецеденты и поведенческие диаграммы](#прецеденты-и-поведенческие-диаграммы)
 - [Реализация](#реализация)
@@ -22,13 +23,18 @@ UML-модель и объектно-ориентированная реализ
 
 ## Модель
 
-Диаграмма классов (обратный инжиниринг по коду, шаг 7):
+Исходная диаграмма классов, построенная по текстовому анализу задания (шаги 1–4):
 
-[![Диаграмма классов](docs/diagrams/class-diagram.png)](docs/diagrams/class-diagram.svg)
+[![Исходная диаграмма классов](docs/diagrams/class-diagram-model.png)](docs/diagrams/class-diagram-model.svg)
+
+После генерации кода и обратного инжиниринга (шаг 7) получена [диаграмма по коду](docs/diagrams/class-diagram-code.png):
+она подробнее и показывает конструкторы и служебные методы, которые есть в реализации.
 
 | Артефакт | Файлы |
 |---|---|
-| Диаграмма классов | [PNG](docs/diagrams/class-diagram.png) · [SVG](docs/diagrams/class-diagram.svg) · [PlantUML](docs/diagrams/class-diagram.puml) |
+| Исходная диаграмма классов (шаги 1–4) | [PNG](docs/diagrams/class-diagram-model.png) · [SVG](docs/diagrams/class-diagram-model.svg) · [PlantUML](docs/diagrams/class-diagram-model.puml) |
+| Диаграмма классов после реинжиниринга (шаг 7) | [PNG](docs/diagrams/class-diagram-code.png) · [SVG](docs/diagrams/class-diagram-code.svg) · [PlantUML](docs/diagrams/class-diagram-code.puml) |
+| Сравнение моделей | [docs/model-comparison.md](docs/model-comparison.md) |
 | Диаграмма прецедентов | [PNG](docs/diagrams/use-case-diagram.png) · [SVG](docs/diagrams/use-case-diagram.svg) · [PlantUML](docs/diagrams/use-case-diagram.puml) |
 | Диаграмма последовательностей (UC7) | [PNG](docs/diagrams/sequence-involve.png) · [SVG](docs/diagrams/sequence-involve.svg) · [PlantUML](docs/diagrams/sequence-involve.puml) |
 | Диаграмма состояний (UC13) | [PNG](docs/diagrams/state-project.png) · [SVG](docs/diagrams/state-project.svg) · [PlantUML](docs/diagrams/state-project.puml) |
@@ -45,6 +51,13 @@ UML-модель и объектно-ориентированная реализ
   «научный сотрудник — проект».
 - **Агрегация**: `University` ◇— `Project`, `University` ◇— `Course` (реестры).
 - Производный атрибут `University.numberOfEmployees` вычисляется по составу.
+
+## Сравнение моделей
+
+Исходная модель и модель, восстановленная по коду, совпадают по классам, атрибутам,
+отношениям и кратностям. В диаграмме по коду дополнительно видны конструкторы,
+геттеры/сеттеры и пакетные методы — это детали реализации, а не новые элементы модели.
+Поэлементная таблица: [docs/model-comparison.md](docs/model-comparison.md).
 
 ## Текстовый анализ
 
@@ -134,6 +147,7 @@ university-information-system/
 ├── README.md
 ├── docs/
 │   ├── analysis.md              # шаги 1–4: классы, атрибуты, отношения, методы
+│   ├── model-comparison.md      # сравнение исходной модели и реинжиниринга
 │   ├── use-cases.md             # прецеденты, потоки, трассировка
 │   ├── diagrams/                # PlantUML + PNG + SVG
 │   └── screenshots/             # скриншоты сборки и выполнения + логи

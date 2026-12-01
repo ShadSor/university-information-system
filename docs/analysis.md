@@ -1,8 +1,9 @@
 # Текстовый анализ предметной области
 
 Документ фиксирует шаги 1–4 лабораторной работы: поиск классов, атрибутов, отношений
-и методов по тексту задания. Итоговая модель — [class-diagram.puml](diagrams/class-diagram.puml)
-([PNG](diagrams/class-diagram.png), [SVG](diagrams/class-diagram.svg)).
+и методов по тексту задания. Итоговая модель — [class-diagram-model.puml](diagrams/class-diagram-model.puml)
+([PNG](diagrams/class-diagram-model.png), [SVG](diagrams/class-diagram-model.svg)).
+Диаграмма, восстановленная по коду, и их сравнение — [model-comparison.md](model-comparison.md).
 
 ## Исходный текст
 

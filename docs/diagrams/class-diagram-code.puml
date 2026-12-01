@@ -1,9 +1,10 @@
-@startuml class-diagram
-' Университетская информационная система — диаграмма классов.
-' Соответствует коду src/main/java (обратный инжиниринг, шаг 7).
-' Для читаемости не показаны геттеры/сеттеры, equals/hashCode/toString
-' и конструкторы, кроме конструктора UniversityService.
-title Диаграмма классов — «Университетская информационная система»
+@startuml class-diagram-code
+' Модель, восстановленная по коду (обратный инжиниринг, шаг 7).
+' Показаны все элементы классов, включая конструкторы, геттеры/сеттеры
+' и пакетные методы. Классы, атрибуты, связи и кратности — те же, что
+' в исходной модели class-diagram-model.puml (сравнение: docs/model-comparison.md).
+
+title Диаграмма классов — результат реинжиниринга кода (шаг 7)
 
 skinparam dpi 150
 skinparam defaultFontName "Segoe UI"
@@ -11,8 +12,8 @@ skinparam classAttributeIconSize 0
 skinparam classFontStyle bold
 skinparam shadowing false
 skinparam linetype polyline
-skinparam nodesep 45
-skinparam ranksep 70
+skinparam nodesep 40
+skinparam ranksep 60
 skinparam class {
   BackgroundColor #FFFFFF
   BorderColor #4A6FA5
@@ -30,33 +31,48 @@ package "model" as modelPkg {
     - socialSecurityNumber : String
     - name : String
     - email : String
+    # Employee(socialSecurityNumber : String, name : String, email : String)
     + getSocialSecurityNumber() : String
     + getName() : String
+    + setName(name : String) : void
+    + getEmail() : String
+    + setEmail(email : String) : void
     + {abstract} getRole() : String
     + getCard() : String
+    + equals(other : Object) : boolean
+    + hashCode() : int
+    + toString() : String
   }
 
   class Dean {
     - faculty : Faculty
+    + Dean(socialSecurityNumber : String, name : String, email : String)
     + appointTo(faculty : Faculty) : void
     + getFaculty() : Faculty
     + getRole() : String
+    + getCard() : String
+    ~ assignFaculty(faculty : Faculty) : void
   }
 
   class ResearchStaff {
     - researchArea : String
     - institutes : List<Institute>
     - participations : List<ProjectParticipation>
+    + ResearchStaff(socialSecurityNumber : String, name : String, email : String, researchArea : String, institute : Institute)
     + getResearchArea() : String
     + attachTo(institute : Institute) : void
     + getInstitutes() : List<Institute>
     + joinProject(project : Project, hours : int) : ProjectParticipation
+    + getParticipations() : List<ProjectParticipation>
     + getTotalHours() : int
     + getRole() : String
+    + getCard() : String
+    ~ addParticipation(participation : ProjectParticipation) : void
   }
 
   class Lecturer {
     - courses : List<Course>
+    + Lecturer(socialSecurityNumber : String, name : String, email : String, researchArea : String, institute : Institute)
     + teachCourse(course : Course) : void
     + getCourses() : List<Course>
     + getWeeklyLoad() : int
@@ -65,8 +81,10 @@ package "model" as modelPkg {
 
   class AdministrativeStaff {
     - position : String
+    + AdministrativeStaff(socialSecurityNumber : String, name : String, email : String, position : String)
     + getPosition() : String
     + getRole() : String
+    + getCard() : String
   }
 
   class University {
@@ -75,12 +93,18 @@ package "model" as modelPkg {
     - employees : List<Employee>
     - projects : List<Project>
     - courses : List<Course>
+    + University(name : String)
+    + getName() : String
     + addFaculty(facultyName : String) : Faculty
+    + getFaculties() : List<Faculty>
     + findFaculty(facultyName : String) : Faculty
     + addEmployee(employee : Employee) : void
+    + getEmployees() : List<Employee>
     + addProject(project : Project) : void
-    + addCourse(course : Course) : void
+    + getProjects() : List<Project>
     + findProject(projectName : String) : Project
+    + addCourse(course : Course) : void
+    + getCourses() : List<Course>
     + findCourse(number : String) : Course
     + getNumberOfEmployees() : int
     + findEmployee(ssn : String) : Employee
@@ -90,6 +114,7 @@ package "model" as modelPkg {
     - name : String
     - dean : Dean
     - institutes : List<Institute>
+    ~ Faculty(name : String)
     + getName() : String
     + getDean() : Dean
     + setDean(dean : Dean) : void
@@ -97,16 +122,20 @@ package "model" as modelPkg {
     + getInstitutes() : List<Institute>
     + findInstitute(instituteName : String) : Institute
     + getEmployeeCount() : int
+    + toString() : String
   }
 
   class Institute {
     - name : String
     - address : String
     - staff : List<ResearchStaff>
+    ~ Institute(name : String, address : String)
     + getName() : String
     + getAddress() : String
     + getStaff() : List<ResearchStaff>
+    ~ addStaff(researchStaff : ResearchStaff) : void
     + findStaff(ssn : String) : ResearchStaff
+    + toString() : String
   }
 
   class Project {
@@ -115,24 +144,32 @@ package "model" as modelPkg {
     - endDate : LocalDate
     - status : ProjectStatus
     - participations : List<ProjectParticipation>
+    + Project(name : String, startDate : LocalDate, endDate : LocalDate)
     + getName() : String
+    + getStartDate() : LocalDate
+    + getEndDate() : LocalDate
     + getStatus() : ProjectStatus
     + addParticipant(staff : ResearchStaff, hours : int) : ProjectParticipation
     + start() : void
     + suspend() : void
     + resume() : void
     + finish() : void
+    + getParticipations() : List<ProjectParticipation>
+    + getParticipants() : List<ResearchStaff>
     + getTotalHours() : int
+    + toString() : String
   }
 
   class ProjectParticipation {
     - staff : ResearchStaff
     - project : Project
     - hours : int
+    ~ ProjectParticipation(staff : ResearchStaff, project : Project, hours : int)
     + getStaff() : ResearchStaff
     + getProject() : Project
     + getHours() : int
     + setHours(hours : int) : void
+    + toString() : String
   }
 
   class Course {
@@ -140,10 +177,14 @@ package "model" as modelPkg {
     - name : String
     - weeklyDuration : int
     - lecturers : List<Lecturer>
+    + Course(number : String, name : String, weeklyDuration : int)
     + getNumber() : String
     + getName() : String
     + getWeeklyDuration() : int
     + setWeeklyDuration(weeklyDuration : int) : void
+    + getLecturers() : List<Lecturer>
+    + toString() : String
+    ~ addLecturer(lecturer : Lecturer) : void
   }
 
   enum ProjectStatus {
@@ -152,7 +193,9 @@ package "model" as modelPkg {
     ACTIVE
     SUSPENDED
     FINISHED
+    - caption : String
     + getCaption() : String
+    + toString() : String
   }
 }
 
