@@ -48,8 +48,7 @@ UML-модель и объектно-ориентированная реализ
 
 ## Текстовый анализ
 
-Шаги 1–4 (классы, атрибуты, отношения, методы) с обоснованием по предложениям задания:
-**[docs/analysis.md](docs/analysis.md)**.
+Шаги 1–4 (классы, атрибуты, отношения, методы) — в [docs/analysis.md](docs/analysis.md).
 
 Кратко: существительные разделены на классы (`University`, `Faculty`, `Institute`,
 `Employee`, `ResearchStaff`, `AdministrativeStaff`, `Dean`, `Lecturer`, `Project`,
